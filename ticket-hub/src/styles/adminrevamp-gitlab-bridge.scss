@@ -1,0 +1,186 @@
+/**
+ * Remap GitLab-class issue views to Adminrevamp mockups.
+ */
+.v-application.adminrevamp-theme {
+  .gitlab-issue-list {
+    border: 1px solid var(--ar-border) !important;
+    border-radius: var(--ar-radius-lg) !important;
+    background: var(--ar-surface) !important;
+    overflow: hidden;
+    box-shadow: none !important;
+  }
+
+  .gitlab-issue-list__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px !important;
+    min-height: auto !important;
+    border-bottom: 1px solid var(--ar-border) !important;
+    background: var(--ar-surface) !important;
+  }
+
+  .gitlab-issue-list__heading {
+    align-items: center !important;
+  }
+
+  .gitlab-issue-list__title {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--ar-text-strong) !important;
+    letter-spacing: normal !important;
+  }
+
+  .gitlab-issue-list__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--ar-border-subtle);
+    color: var(--ar-text-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+  }
+
+  .gitlab-issue-list__filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 20px !important;
+    min-height: 44px !important;
+    border-bottom: 1px solid var(--ar-border) !important;
+    background: var(--ar-surface) !important;
+  }
+
+  .gitlab-view-tabs {
+    border-bottom: none !important;
+  }
+
+  .gitlab-view-tabs__tab {
+    font-size: 14px !important;
+    color: var(--ar-text-muted) !important;
+    padding: 12px 4px !important;
+    margin-right: 20px;
+    border-bottom: 2px solid transparent !important;
+  }
+
+  .gitlab-view-tabs__tab:hover {
+    color: var(--ar-text) !important;
+  }
+
+  .gitlab-view-tabs__tab--active {
+    color: var(--ar-text-strong) !important;
+    font-weight: 500 !important;
+    border-bottom-color: var(--ar-blue) !important;
+  }
+
+  .gitlab-segmented {
+    border: 1px solid var(--ar-border) !important;
+    border-radius: var(--ar-radius) !important;
+  }
+
+  .gitlab-segmented__btn {
+    color: var(--ar-text-muted) !important;
+  }
+
+  .gitlab-segmented__btn--active {
+    background: var(--ar-border-subtle) !important;
+    color: var(--ar-blue) !important;
+  }
+
+  .gitlab-issue-list__icon-btn {
+    color: var(--ar-text-muted) !important;
+  }
+
+  .gitlab-issue-list .searchable-data-table__toolbar {
+    padding: 14px 20px;
+    margin-bottom: 0 !important;
+    border-bottom: 1px solid var(--ar-border);
+    background: var(--ar-surface);
+    min-height: 56px;
+    align-items: center;
+  }
+
+  .gitlab-issue-list .searchable-data-table__search .v-field {
+    background: var(--ar-surface);
+    font-size: 14px;
+  }
+
+  .gitlab-issue-list .searchable-data-table__search .v-field__input {
+    min-height: 40px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .gitlab-issue-list .gitlab-issue-list__intro {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--ar-border);
+    background: var(--ar-surface);
+  }
+
+  .gitlab-issue-list .searchable-data-table {
+    margin-bottom: 0 !important;
+  }
+
+  .gitlab-issue-list .searchable-data-table .v-data-table {
+    margin-top: 0;
+  }
+
+  .gitlab-issue-list .ticket-data-table,
+  .gitlab-issue-list .v-data-table {
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .gitlab-issue-list .ticket-data-table thead th,
+  .gitlab-issue-list .v-data-table thead th {
+    background: var(--ar-canvas) !important;
+    color: var(--ar-text) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--ar-border) !important;
+    height: 44px;
+  }
+
+  .gitlab-issue-list .ticket-data-table tbody td,
+  .gitlab-issue-list .v-data-table tbody td {
+    font-size: 14px;
+    color: var(--ar-text);
+    border-bottom: 1px solid var(--ar-border-subtle) !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .gitlab-issue-list .ticket-data-table tbody tr:hover td,
+  .gitlab-issue-list .v-data-table tbody tr:hover td {
+    background: var(--ar-canvas) !important;
+  }
+
+  .gitlab-issue-list .v-data-table-footer {
+    border-top: 1px solid var(--ar-border);
+    color: var(--ar-text-muted);
+    font-size: 13px;
+  }
+
+  .gitlab-detail-layout,
+  .gitlab-create-layout,
+  .gitlab-kb-layout {
+    background: var(--ar-surface);
+    border: 1px solid var(--ar-border);
+    border-radius: var(--ar-radius-lg);
+  }
+
+  .ticket-kanban__column-header {
+    background: var(--ar-canvas) !important;
+    color: var(--ar-text) !important;
+    border: 1px solid var(--ar-border);
+    border-radius: var(--ar-radius-lg) var(--ar-radius-lg) 0 0;
+  }
+}

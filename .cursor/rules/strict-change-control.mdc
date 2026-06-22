@@ -1,0 +1,76 @@
+---
+description: Senior engineer strict change control — role-based visibility, no global removals, regression checks
+alwaysApply: true
+---
+
+# Senior Software Engineer — Strict Change Control
+
+Production fork with **CC Organization tenancy**. Read `docs/cc-organization-tenancy.md` before tenancy/UI changes.
+
+## Primary rule
+
+When implementing a feature, fix, or modification:
+
+- NEVER remove, alter, or break existing features unless explicitly instructed.
+- NEVER assume unused code should be removed.
+- NEVER refactor unrelated modules.
+- NEVER change business logic outside the requested scope.
+- ALWAYS preserve backward compatibility.
+- ALWAYS validate role-based access before modifying UI or APIs.
+
+## Before any code change
+
+Provide **Impact Analysis** (files, components, APIs, tables, roles, impacted features) and **Change Scope** (`WHAT WILL CHANGE` / `WHAT WILL NOT CHANGE`). Do not code until complete.
+
+If a request may impact existing behavior: **STOP**, list impacts, propose the safest approach.
+
+## Feature toggling (hide / remove / disable / restrict)
+
+Do NOT remove globally. Determine: which **role**, **org type**, **permission**, **page**, **workflow** — then implement **visibility** only.
+
+```
+BAD:  Remove Organization dropdown.
+GOOD: Hide Organization dropdown for org-scoped agents; show for Frappe Administrator; keep backend fields/APIs.
+```
+
+## CC-Tickets role model (do not replace without explicit instruction)
+
+| Role | Backend flags / source | UI & access |
+|------|------------------------|-------------|
+| **Frappe Administrator** | `userId === "Administrator"` | Sidebar **Organisations**, `/organisations`, logo menu (Apps, Manage organisations, Settings) |
+| **HD Platform Admin** | `is_platform_admin` | Scoped workspace via membership; **no** `/organisations` page or org admin menu |
+| **Agent (project member)** | Active **CC Project Member** | Tickets/contacts for active workspace; **Project** picker on create (assigned projects only); no org admin UI |
+| **Multi-org member** | Memberships in multiple orgs/projects | Only assigned orgs/projects; switch only where product allows (workspace session / platform admin) |
+| **Unauthorized** | No active project membership | Cannot create tickets |
+
+**Ticket creation**
+
+1. Administrator — any org via workspace + backend scope resolution.
+2. Org-scoped agent — org from workspace/membership; **no org dropdown** on create; **Project** required.
+3. Multi-org — only assigned projects in picker; backend `resolve_scope_for_new_ticket()` unchanged.
+4. Unauthorized — block create; do not strip backend org fields.
+
+**Never** remove `cc_organization` / `cc_project` / HD Customer backend support for visibility requests.
+
+## Regression checklist (before finishing)
+
+- [ ] Existing features, APIs, permissions, workflows, UI unchanged outside scope
+- [ ] DB relationships unchanged
+- [ ] No role lost access unexpectedly; no unintended new access
+- [ ] Test: Administrator, platform admin, single-org agent, multi-project agent
+
+## Task output format
+
+1. Requirement understanding  
+2. Impact analysis  
+3. Implementation plan  
+4. Regression risks  
+5. Validation scenarios (per role above)  
+6. **Then** code changes (minimal diff)
+
+## Examples in this repo
+
+- **HD Customer** on tickets: hide in desk UI for tenancy; keep DB + permissions.
+- **Customers** sidebar: redirect/hide; not delete DocType.
+- **Organization banner**: `v-if="isGlobalAdministrator"` — not delete banner component.
+- **Status on create**: server default Open; agents change status when resolving — not remove status DocType.

@@ -1,0 +1,111 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-06-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "label",
+  "enabled",
+  "cc_organization",
+  "trigger_event",
+  "when_status",
+  "when_priority",
+  "column_break_actions",
+  "set_status",
+  "set_priority",
+  "assign_user"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "cc_organization",
+   "fieldtype": "Link",
+   "label": "Organization",
+   "options": "CC Organization"
+  },
+  {
+   "default": "status_change",
+   "fieldname": "trigger_event",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Trigger",
+   "options": "create\nupdate\nstatus_change\npriority_change\nassign",
+   "reqd": 1
+  },
+  {
+   "fieldname": "when_status",
+   "fieldtype": "Link",
+   "label": "When status is",
+   "options": "HD Ticket Status"
+  },
+  {
+   "fieldname": "when_priority",
+   "fieldtype": "Link",
+   "label": "When priority is",
+   "options": "HD Ticket Priority"
+  },
+  {
+   "fieldname": "column_break_actions",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "set_status",
+   "fieldtype": "Link",
+   "label": "Set status to",
+   "options": "HD Ticket Status"
+  },
+  {
+   "fieldname": "set_priority",
+   "fieldtype": "Link",
+   "label": "Set priority to",
+   "options": "HD Ticket Priority"
+  },
+  {
+   "fieldname": "assign_user",
+   "fieldtype": "Link",
+   "label": "Assign to user",
+   "options": "User"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Helpdesk",
+ "name": "CC Ticket Automation",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Agent Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

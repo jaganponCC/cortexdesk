@@ -1,0 +1,6 @@
+node_modules
+dist
+e2e/.auth/
+e2e/.env
+playwright-report/
+test-results/

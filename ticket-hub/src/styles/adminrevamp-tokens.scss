@@ -1,0 +1,48 @@
+/**
+ * Adminrevamp design tokens — scoped to Ticket Hub shell.
+ */
+.v-application.adminrevamp-theme {
+  --ar-blue: #1a56db;
+  --ar-blue-hover: #1e40af;
+  --ar-blue-light: #dbeafe;
+  --ar-blue-banner-bg: #eff6ff;
+  --ar-blue-banner-border: #1a56db;
+  --ar-blue-banner-title: #1e40af;
+  --ar-blue-banner-text: #1d4ed8;
+  --ar-green: #22c55e;
+  --ar-green-hover: #16a34a;
+  --ar-canvas: #f9fafb;
+  --ar-surface: #ffffff;
+  --ar-border: #e5e7eb;
+  --ar-border-subtle: #f3f4f6;
+  --ar-border-dashed: #d1d5db;
+  --ar-text: #374151;
+  --ar-text-strong: #111827;
+  --ar-text-muted: #6b7280;
+  --ar-text-subtle: #9ca3af;
+  --ar-sidebar-width: 220px;
+  --ar-topbar-height: 48px;
+  --ar-radius: 6px;
+  --ar-radius-lg: 8px;
+  --ar-content-x: 32px;
+  --ar-content-y: 24px;
+  --ar-nav-active-bg: #eff6ff;
+  --ar-nav-active-bar: #1a56db;
+  --ar-chart-blue: #1a56db;
+  --ar-chart-amber: #f59e0b;
+  --ar-chart-gray: #6b7280;
+  --ar-chart-purple: #7c3aed;
+
+  /* Remap legacy GitLab tokens used by issue views */
+  --gl-border: var(--ar-border);
+  --gl-border-light: var(--ar-border);
+  --gl-bg-muted: var(--ar-canvas);
+  --gl-bg-page: var(--ar-canvas);
+  --gl-text-primary: var(--ar-text-strong);
+  --gl-text-secondary: var(--ar-text);
+  --gl-text-muted: var(--ar-text-muted);
+  --gl-link: var(--ar-blue);
+  --gl-link-hover: var(--ar-blue-hover);
+  --gl-radius: var(--ar-radius-lg);
+  --gl-header-height: var(--ar-topbar-height);
+}

@@ -1,0 +1,986 @@
+/**
+ * GitLab-inspired issue tracker tokens for TicketHub agent views.
+ * Scoped to issue list/detail/create — dashboard keeps Freshdesk tokens.
+ */
+
+:root {
+  --gl-border: #dcdcde;
+  --gl-border-light: #ececef;
+  --gl-bg-muted: #fafafa;
+  --gl-bg-page: #f0f0f0;
+  --gl-text-primary: #303030;
+  --gl-text-secondary: #737278;
+  --gl-text-muted: #89888d;
+  --gl-link: #1f75cb;
+  --gl-link-hover: #1068bf;
+  --gl-epic: #59417d;
+  --gl-id-badge-bg: #ececef;
+  --gl-id-badge-text: #535158;
+  --gl-sidebar-width: 320px;
+  --gl-radius: 4px;
+  --gl-header-height: 48px;
+}
+
+/* Issue list — dense GitLab-style table chrome */
+.gitlab-issue-list {
+  border: 1px solid var(--gl-border-light) !important;
+  border-radius: var(--gl-radius) !important;
+  background: #fff !important;
+
+  .gitlab-issue-list__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--gl-border-light);
+    background: #fff;
+    min-height: var(--gl-header-height);
+    padding: 12px 16px;
+  }
+
+  .gitlab-issue-list__heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .gitlab-issue-list__count {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--gl-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gitlab-issue-list__filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+    min-height: 40px;
+    border-bottom: 1px solid var(--gl-border-light);
+    background: #fff;
+  }
+
+  .gitlab-issue-list__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .gitlab-issue-list__icon-btn {
+    color: var(--gl-text-secondary) !important;
+  }
+
+  .gitlab-issue-list__chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--gl-border-light);
+    background: var(--gl-bg-muted);
+  }
+
+  .gitlab-issue-list__chip {
+    font-size: 0.75rem !important;
+    border-color: var(--gl-border) !important;
+    background: #fff !important;
+  }
+
+  .gitlab-issue-list__clear-filters {
+    border: none;
+    background: transparent;
+    color: var(--gl-link);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 8px;
+
+    &:hover {
+      color: var(--gl-link-hover);
+      text-decoration: underline;
+    }
+  }
+
+  .gitlab-view-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+    scrollbar-width: thin;
+
+    &__tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--gl-text-secondary);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+
+      &:hover {
+        color: var(--gl-text-primary);
+      }
+
+      &--active {
+        color: var(--gl-text-primary);
+        border-bottom-color: var(--gl-link);
+      }
+
+      &--more {
+        color: var(--gl-text-muted);
+      }
+    }
+  }
+
+  .gitlab-segmented {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--gl-border);
+    border-radius: var(--gl-radius);
+    overflow: hidden;
+    background: #fff;
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--gl-text-secondary);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+
+      &:not(:last-child) {
+        border-right: 1px solid var(--gl-border);
+      }
+
+      &:hover {
+        background: var(--gl-bg-muted);
+        color: var(--gl-text-primary);
+      }
+
+      &--active {
+        background: var(--gl-bg-muted);
+        color: var(--gl-link);
+      }
+    }
+  }
+
+  .gitlab-issue-list__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gl-text-primary);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .ticket-data-table {
+    thead th {
+      background: var(--gl-bg-muted) !important;
+      color: var(--gl-text-secondary) !important;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--gl-border-light) !important;
+      height: 40px;
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: var(--gl-bg-muted);
+    }
+
+    tbody td {
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--gl-border-light) !important;
+      padding-top: 10px !important;
+      padding-bottom: 10px !important;
+    }
+  }
+}
+
+/* Issue detail layout */
+.gitlab-issue-detail {
+  .gitlab-issue-detail__back {
+    color: var(--gl-link);
+    font-size: 0.875rem;
+    text-transform: none;
+    letter-spacing: normal;
+    min-width: unset;
+    padding-inline: 0;
+  }
+
+  .gitlab-issue-header {
+    background: #fff;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  .gitlab-issue-header__breadcrumb {
+    font-size: 0.8125rem;
+    color: var(--gl-text-muted);
+    margin-bottom: 8px;
+
+    a,
+    .gitlab-issue-header__crumb-link {
+      color: var(--gl-link);
+      text-decoration: none;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--gl-link-hover);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .gitlab-issue-header__title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .gitlab-issue-id-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--gl-radius);
+    background: var(--gl-id-badge-bg);
+    color: var(--gl-id-badge-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: ui-monospace, "Cascadia Code", monospace;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .gitlab-issue-header__title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--gl-text-primary);
+    line-height: 1.35;
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .gitlab-issue-header__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .gitlab-issue-thread {
+    background: #fff;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+
+    .v-card-title {
+      font-size: 0.875rem !important;
+      font-weight: 600 !important;
+      color: var(--gl-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 16px !important;
+      border-bottom: 1px solid var(--gl-border-light);
+    }
+  }
+}
+
+.ticket-detail-grid {
+  .issue-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Shared sidebar block (also used via IssueSidebarBlock.vue) */
+.issue-sidebar-block {
+  background: #fff;
+  border: 1px solid var(--gl-border-light);
+  border-radius: var(--gl-radius);
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gl-border-light);
+    background: var(--gl-bg-muted);
+    min-height: 36px;
+  }
+
+  &__title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gl-text-secondary);
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__body {
+    padding: 12px;
+  }
+
+  &__body--compact {
+    padding: 8px 12px;
+  }
+}
+
+/* Epic / hierarchy panel */
+.gitlab-epic-panel {
+  .gitlab-epic-parent {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+
+    &:hover {
+      background: var(--gl-bg-muted);
+    }
+  }
+
+  .gitlab-epic-parent__label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gl-epic);
+    margin-bottom: 4px;
+  }
+
+  .gitlab-epic-parent__id {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8125rem;
+    color: var(--gl-link);
+    margin-right: 6px;
+  }
+
+  .gitlab-epic-parent__subject {
+    font-size: 0.875rem;
+    color: var(--gl-text-primary);
+  }
+
+  .gitlab-epic-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gl-border-light);
+    cursor: pointer;
+    font-size: 0.875rem;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover .gitlab-epic-child__subject {
+      color: var(--gl-link);
+    }
+  }
+
+  .gitlab-epic-child__id {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8125rem;
+    color: var(--gl-text-muted);
+    flex-shrink: 0;
+  }
+
+  .gitlab-epic-child__subject {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--gl-text-primary);
+  }
+
+  .gitlab-epic-progress {
+    margin-top: 8px;
+
+    &__label {
+      font-size: 0.75rem;
+      color: var(--gl-text-secondary);
+      margin-bottom: 4px;
+    }
+  }
+}
+
+/* Kanban board — GitLab issue board density */
+.gitlab-kanban {
+  .ticket-kanban {
+    padding: 12px 16px 16px;
+    gap: 12px;
+    background: var(--gl-bg-page);
+    min-height: 480px;
+  }
+
+  .ticket-kanban__column {
+    flex: 0 0 272px;
+    gap: 8px;
+  }
+
+  .ticket-kanban__column-header {
+    background: var(--gl-bg-muted) !important;
+    color: var(--gl-text-primary) !important;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    padding: 8px 10px;
+    min-height: 36px;
+
+    .text-medium-emphasis {
+      color: var(--gl-text-muted) !important;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .ticket-kanban__card {
+    border-radius: var(--gl-radius) !important;
+    border-color: var(--gl-border-light) !important;
+    box-shadow: none !important;
+
+    &:hover {
+      border-color: var(--gl-border) !important;
+      background: var(--gl-bg-muted);
+    }
+  }
+
+  .ticket-kanban__card-id {
+    font-family: ui-monospace, "Cascadia Code", monospace;
+    font-size: 0.75rem;
+    color: var(--gl-link);
+  }
+}
+
+/* New issue form */
+.gitlab-issue-create {
+  max-width: 1120px;
+  margin: 0 auto;
+
+  &__back {
+    color: var(--gl-link);
+    font-size: 0.875rem;
+    text-transform: none;
+    letter-spacing: normal;
+    min-width: unset;
+    padding-inline: 0;
+    margin-bottom: 8px;
+  }
+
+  &__breadcrumb {
+    font-size: 0.8125rem;
+    color: var(--gl-text-muted);
+    margin-bottom: 12px;
+
+    .gitlab-issue-header__crumb-link {
+      color: var(--gl-link);
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+    gap: 16px;
+    align-items: start;
+  }
+
+  &__main {
+    background: #fff;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    padding: 20px;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gl-text-primary);
+    margin: 0 0 16px;
+  }
+
+  &__subject .v-field__input {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  &__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    margin-top: 16px;
+    background: #fff;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+  }
+}
+
+@media (max-width: 959px) {
+  .gitlab-issue-create__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Knowledge base — docs layout (category rail on the far right) */
+.gitlab-kb {
+  width: 100%;
+  max-width: none;
+
+  &__shell {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-areas: "main sidebar";
+    gap: 24px;
+    align-items: start;
+  }
+
+  &__sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    top: 72px;
+    max-height: calc(100vh - 88px);
+    overflow: auto;
+    background: #fff;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    padding: 12px 0;
+    justify-self: stretch;
+  }
+
+  &__sidebar-title {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gl-text-muted);
+    padding: 4px 16px 8px;
+  }
+
+  &__nav-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    color: var(--gl-text-primary);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-right: 3px solid transparent;
+
+    &:hover {
+      background: var(--gl-bg-muted);
+      color: var(--gl-link);
+    }
+
+    &--active {
+      background: var(--gl-bg-muted);
+      border-right-color: var(--gl-link);
+      color: var(--gl-link);
+      font-weight: 500;
+    }
+  }
+
+  &__nav-meta {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gl-text-muted);
+    margin-top: 2px;
+  }
+
+  &__main {
+    grid-area: main;
+    min-width: 0;
+    width: 100%;
+  }
+
+  &__hero {
+    background: #fff;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  &__hero-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--gl-text-primary);
+    margin: 0 0 8px;
+  }
+
+  &__hero-sub {
+    font-size: 0.875rem;
+    color: var(--gl-text-secondary);
+    margin: 0 0 16px;
+  }
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    .v-btn {
+      min-height: 32px;
+      height: 32px;
+      padding-inline: 12px;
+      text-transform: none;
+      letter-spacing: normal;
+      font-size: 0.8125rem;
+    }
+  }
+
+  &__admin-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gl-border-light);
+
+    .v-text-field {
+      flex: 1 1 200px;
+      max-width: 320px;
+    }
+  }
+
+  &__panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__panel {
+    background: #fff;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  &__panel-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gl-text-primary);
+    margin: 0 0 12px;
+  }
+
+  &__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: var(--gl-text-muted);
+    margin-bottom: 12px;
+  }
+
+  &__crumb-link {
+    color: var(--gl-link);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  &__category-card {
+    display: block;
+    text-align: left;
+    padding: 14px 16px;
+    background: var(--gl-bg-muted);
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    cursor: pointer;
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: var(--gl-border);
+      background: #fff;
+    }
+  }
+
+  &__category-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gl-text-primary);
+    margin: 0 0 4px;
+  }
+
+  &__category-count {
+    font-size: 0.8125rem;
+    color: var(--gl-text-muted);
+  }
+
+  &__article-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gl-border-light);
+    cursor: pointer;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover .gitlab-kb__article-title {
+      color: var(--gl-link);
+    }
+  }
+
+  &__row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &__article-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gl-text-primary);
+    margin: 0;
+  }
+
+  &__article-meta {
+    font-size: 0.75rem;
+    color: var(--gl-text-muted);
+    margin-top: 2px;
+  }
+
+  &__article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 220px);
+    gap: 20px;
+    align-items: start;
+  }
+
+  &__content {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--gl-text-primary);
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--gl-text-primary);
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+    }
+
+    ul,
+    ol {
+      margin: 0.5rem 0 0.75rem 1.25rem;
+    }
+
+    a {
+      color: var(--gl-link);
+    }
+
+    pre,
+    code {
+      font-family: ui-monospace, monospace;
+      font-size: 0.8125rem;
+    }
+
+    pre {
+      background: var(--gl-bg-muted);
+      border: 1px solid var(--gl-border-light);
+      border-radius: var(--gl-radius);
+      padding: 12px;
+      overflow: auto;
+    }
+  }
+
+  &__toc {
+    position: sticky;
+    top: 72px;
+    font-size: 0.8125rem;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    padding: 12px;
+    background: var(--gl-bg-muted);
+  }
+
+  &__toc-title {
+    font-weight: 600;
+    color: var(--gl-text-secondary);
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__toc-link {
+    display: block;
+    color: var(--gl-link);
+    padding: 4px 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-align: left;
+    font: inherit;
+
+    &--h3 {
+      padding-left: 12px;
+    }
+  }
+
+  &__search-results {
+    margin-top: 12px;
+    border: 1px solid var(--gl-border-light);
+    border-radius: var(--gl-radius);
+    overflow: hidden;
+  }
+
+  &__search-hit {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border: none;
+    border-bottom: 1px solid var(--gl-border-light);
+    background: #fff;
+    cursor: pointer;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: var(--gl-bg-muted);
+    }
+  }
+
+  &__search-hit-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gl-text-primary);
+  }
+
+  &__search-hit-desc {
+    font-size: 0.8125rem;
+    color: var(--gl-text-muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.gitlab-kb-suggest-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gl-border-light);
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:hover .gitlab-kb-suggest-item__title {
+    color: var(--gl-link);
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    color: var(--gl-text-primary);
+  }
+
+  &__meta,
+  &__desc {
+    font-size: 0.75rem;
+    color: var(--gl-text-muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 959px) {
+  .gitlab-kb__shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "sidebar";
+  }
+
+  .gitlab-kb__article-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gitlab-kb__sidebar,
+  .gitlab-kb__toc {
+    position: static;
+    max-height: none;
+  }
+}

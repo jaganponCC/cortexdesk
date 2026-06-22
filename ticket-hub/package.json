@@ -1,0 +1,48 @@
+{
+  "name": "ticket-hub",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:kb": "playwright test e2e/tests/kb.spec.ts e2e/tests/kb-publish.spec.ts e2e/tests/kb-delete.spec.ts e2e/tests/kb-gitlab-complete.spec.ts",
+    "test:kb:api": "echo Run backend KB tests: bench --site <site> run-tests helpdesk.api.test_knowledge_base_api helpdesk.test_knowledge_base_permissions",
+    "test:smoke": "playwright test e2e/tests/smoke.spec.ts e2e/tests/login.spec.ts e2e/tests/role-access.spec.ts e2e/tests/role-access-multi.spec.ts e2e/tests/auth-session.spec.ts",
+    "test:ci": "vitest run && playwright test"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "@tiptap/core": "^2.11.5",
+    "@tiptap/extension-image": "^2.11.5",
+    "@tiptap/extension-link": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "@tiptap/pm": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "@tiptap/vue-3": "^2.11.5",
+    "pinia": "^2.2.6",
+    "socket.io-client": "^4.8.1",
+    "vue": "^3.5.14",
+    "vue-router": "^4.4.5",
+    "vuedraggable": "^4.1.0",
+    "vuetify": "^3.7.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "dotenv": "^16.4.7",
+    "jsdom": "^25.0.1",
+    "sass": "^1.81.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vite-plugin-vuetify": "^2.0.4",
+    "vitest": "^2.1.8",
+    "vue-tsc": "^2.1.10"
+  }
+}

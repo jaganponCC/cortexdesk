@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap");
+
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: "Rubik", system-ui, sans-serif;
+    font-optical-sizing: auto;
+  }
+
+  html,
+  body,
+  button,
+  p,
+  span,
+  div,
+  label,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  li,
+  td,
+  th {
+    font-family: "Rubik", system-ui, sans-serif;
+    font-variation-settings: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .form-input,
+  .form-textarea,
+  .form-select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select,
+  textarea {
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+}
+
+/* Cortexcraft brand tokens — aligned with cortexcraft.ai */
+:root {
+  --cc-brand-orange: #f8ab05;
+  --cc-brand-orange-hover: #e09a04;
+  --cc-brand-text: #1e2a2e;
+  --cc-brand-muted: #747e8b;
+  --cc-brand-dark: #333333;
+  --cc-brand-surface: #f0f0f0;
+  --cc-brand-sidebar: #fafafa;
+
+  /* Warm text + surface palette */
+  --ink-gray-9: var(--cc-brand-text);
+  --ink-gray-8: var(--cc-brand-dark);
+  --ink-gray-7: var(--cc-brand-muted);
+  --ink-gray-6: #8b95a1;
+  --surface-gray-1: var(--cc-brand-surface);
+  --surface-menu-bar: var(--cc-brand-sidebar);
+  --surface-selected: rgba(248, 171, 5, 0.14);
+  --outline-gray-modals: #e5e7eb;
+}
+
+[data-theme="dark"] {
+  --surface-selected: rgba(248, 171, 5, 0.2);
+}
+
+/* Accent: active sidebar icon */
+.bg-surface-selected svg {
+  color: var(--cc-brand-orange);
+}
+
+.prose-f a,
+.prose a {
+  color: var(--cc-brand-text);
+}
+
+.prose-f a:hover,
+.prose a:hover {
+  color: var(--cc-brand-orange);
+}
+
+:focus-visible {
+  outline-color: var(--cc-brand-orange);
+}

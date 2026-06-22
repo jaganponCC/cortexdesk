@@ -1,0 +1,78 @@
+# syntax=docker/dockerfile:1.5
+# Cortexcraft Tickets — production image
+# Built from LOCAL source code (all local customizations included)
+
+FROM frappe/base:version-16 AS builder
+
+# System deps required by frappe v16 and its Python packages
+RUN apt-get update -qq \
+    && apt-get install -y --no-install-recommends \
+        build-essential cron git pkg-config \
+        libmariadb-dev \
+        libssl-dev libffi-dev \
+        libxml2-dev libxslt1-dev \
+        libjpeg-dev libpng-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+USER frappe
+WORKDIR /home/frappe
+
+# Initialize bench and download frappe (version-16, matches app requirement >=16.0.0-dev)
+RUN bench init \
+        --skip-redis-config-generation \
+        --version version-16 \
+        frappe-bench
+
+WORKDIR /home/frappe/frappe-bench
+
+# Install telephony (external dependency, unchanged from upstream)
+RUN bench get-app https://github.com/frappe/telephony --branch develop
+
+# Copy local cc-tickets source as the helpdesk app
+# All local customizations are baked in — no remote clone needed.
+COPY --chown=frappe:frappe . apps/helpdesk
+
+# Install the helpdesk Python package and register it in both apps.txt files
+RUN ./env/bin/pip install -q -e apps/helpdesk \
+    && { ./env/bin/pip install -q -r apps/helpdesk/requirements.txt 2>/dev/null || true; } \
+    && grep -qxF "helpdesk" apps.txt 2>/dev/null || echo "helpdesk" >> apps.txt \
+    && printf "frappe\ntelephony\nhelpdesk\n" > sites/apps.txt
+
+# Build Vite desk frontend from local source
+RUN if [ -d apps/helpdesk/desk ]; then \
+        cd apps/helpdesk/desk \
+        && yarn install --frozen-lockfile \
+        && yarn build; \
+    fi
+
+# Build TicketFlow (ticket-hub) SPA — output: helpdesk/public/ticket_hub/
+# Uses npm ci (package-lock.json) rather than yarn since no yarn.lock exists.
+RUN if [ -f apps/helpdesk/ticket-hub/package.json ]; then \
+        cd apps/helpdesk/ticket-hub \
+        && npm ci --prefer-offline \
+        && npm run build \
+        && test -f ../helpdesk/public/ticket_hub/hub-manifest.json; \
+    fi
+
+# Bundle all app assets (frappe + helpdesk + telephony) for nginx
+RUN bench build --production
+
+# ── final stage ─────────────────────────────────────────────────────────────
+FROM frappe/base:version-16
+
+RUN apt-get update -qq \
+    && apt-get install -y --no-install-recommends \
+        build-essential cron git pkg-config \
+        libmariadb-dev \
+        libssl-dev libffi-dev \
+        libxml2-dev libxslt1-dev \
+        libjpeg-dev libpng-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+USER frappe
+WORKDIR /home/frappe/frappe-bench
+
+COPY --from=builder --chown=frappe:frappe \
+    /home/frappe/frappe-bench /home/frappe/frappe-bench
+
+EXPOSE 8000 9000

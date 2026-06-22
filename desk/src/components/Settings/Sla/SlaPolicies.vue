@@ -1,0 +1,130 @@
+<template>
+  <SettingsLayoutBase>
+    <template #title>
+      <h1 class="text-lg font-semibold text-ink-gray-8">
+        {{ __("Service Level Agreements (SLAs)") }}
+      </h1>
+    </template>
+    <template #description>
+      <p class="text-p-sm max-w-md text-ink-gray-6">
+        {{
+          __(
+            "SLAs align your team and customers with defined timelines for a reliable experience. Learn more about SLA "
+          )
+        }}
+        <a
+          href="https://docs.frappe.io/helpdesk/service-level-agreement"
+          target="_blank"
+          class="underline"
+          >{{ __("here.") }}
+        </a>
+      </p>
+    </template>
+    <template #header-actions>
+      <Button
+        :label="__('New')"
+        theme="gray"
+        variant="solid"
+        @click="goToNew()"
+        icon-left="plus"
+        class="rtl:flex-row-reverse"
+      />
+    </template>
+    <template
+      v-if="slaPolicyList.data?.length > 9 || slaSearchQuery.length"
+      #header-bottom
+    >
+      <div class="relative">
+        <Input
+          :model-value="slaSearchQuery"
+          @input="slaSearchQuery = $event"
+          :placeholder="__('Search')"
+          type="text"
+          class="focus:ring-0 border-outline-gray-2"
+          icon-left="search"
+          debounce="300"
+          inputClass="p-4 pe-12 rtl:pr-8"
+        />
+        <Button
+          v-if="slaSearchQuery"
+          icon="x"
+          variant="ghost"
+          @click="slaSearchQuery = ''"
+          class="absolute end-1 top-1/2 -translate-y-1/2"
+        />
+      </div>
+    </template>
+    <template #content>
+      <div
+        v-if="canConfigureEscalation"
+        class="mb-6 flex flex-col gap-2 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <p class="text-sm font-medium text-ink-gray-8">
+            {{ __("SLA escalation emails") }}
+          </p>
+          <p class="text-p-sm text-ink-gray-6">
+            {{
+              __(
+                "Notify authority contacts before a ticket breaches its first-response SLA deadline."
+              )
+            }}
+          </p>
+        </div>
+        <Button
+          :label="__('Configure escalation')"
+          variant="subtle"
+          @click="openSlaEscalationSettings"
+        />
+      </div>
+      <SlaPolicyList />
+    </template>
+  </SettingsLayoutBase>
+</template>
+
+<script setup lang="ts">
+import { resetSlaData, slaActiveScreen } from "@/stores/sla";
+import { useAuthStore } from "@/stores/auth";
+import { Button } from "frappe-ui";
+import SlaPolicyList from "./SlaPolicyList.vue";
+import { computed, inject, Ref, watch } from "vue";
+import SettingsLayoutBase from "@/components/layouts/SettingsLayoutBase.vue";
+import { SlaPolicyListResourceSymbol } from "@/types";
+import {
+  setActiveSettingsTab,
+  showSettingsModal,
+} from "../settingsModal";
+
+const auth = useAuthStore();
+const canConfigureEscalation = computed(
+  () => auth.isAdmin || auth.isManager || auth.isPlatformAdmin
+);
+
+function openSlaEscalationSettings() {
+  setActiveSettingsTab("SLA Escalation");
+  showSettingsModal.value = true;
+}
+
+const slaPolicyList = inject(SlaPolicyListResourceSymbol);
+const slaSearchQuery = inject<Ref>("slaSearchQuery");
+
+const goToNew = () => {
+  resetSlaData();
+  slaActiveScreen.value = {
+    screen: "view",
+    data: null,
+    fetchData: true,
+  };
+};
+
+watch(slaSearchQuery, (newValue) => {
+  slaPolicyList.filters = {
+    name: ["like", `%${newValue}%`],
+  };
+  if (!newValue) {
+    slaPolicyList.start = 0;
+    slaPolicyList.pageLength = 10;
+  }
+  slaPolicyList.reload();
+});
+</script>

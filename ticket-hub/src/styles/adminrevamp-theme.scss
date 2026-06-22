@@ -1,0 +1,634 @@
+@import "./adminrevamp-tokens.scss";
+
+.v-application.adminrevamp-theme {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--ar-canvas) !important;
+  color: var(--ar-text);
+
+  /* Flex gap helpers — ticket-hub uses gap-* class names without Tailwind */
+  .gap-1 {
+    gap: 4px !important;
+  }
+
+  .gap-2 {
+    gap: 8px !important;
+  }
+
+  .gap-3 {
+    gap: 12px !important;
+  }
+
+  .gap-4 {
+    gap: 16px !important;
+  }
+
+  /* Reliable horizontal spacing when gap utilities are ignored */
+  .ar-inline-gap > * + * {
+    margin-inline-start: 12px !important;
+  }
+
+  .ar-inline-gap-sm > * + * {
+    margin-inline-start: 8px !important;
+  }
+}
+
+/* ── Content canvas ── */
+.v-application.adminrevamp-theme .hub-main {
+  background: var(--ar-canvas) !important;
+  min-height: 100vh;
+}
+
+.v-application.adminrevamp-theme .hub-container {
+  padding: var(--ar-content-y) var(--ar-content-x) !important;
+  max-width: none;
+}
+
+.v-application.adminrevamp-theme .hub-container--kb {
+  padding: var(--ar-content-y) var(--ar-content-x) !important;
+}
+
+/* ── Page typography ── */
+.v-application.adminrevamp-theme .ar-page-title {
+  color: var(--ar-text-strong);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+
+.v-application.adminrevamp-theme .ar-page-subtitle {
+  color: var(--ar-text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ── Sidebar ── */
+.v-application.adminrevamp-theme .adminrevamp-sidebar.v-navigation-drawer {
+  width: var(--ar-sidebar-width) !important;
+  background: var(--ar-surface) !important;
+  border-right: 1px solid var(--ar-border) !important;
+  box-shadow: none !important;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-navigation-drawer__content {
+  padding: 16px 12px 0;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 12px;
+  color: var(--ar-blue);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-brand__icon {
+  color: var(--ar-blue);
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-divider {
+  border-color: var(--ar-border) !important;
+  margin: 4px 0 8px;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-subheader {
+  color: var(--ar-text-subtle) !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 1;
+  min-height: auto;
+  padding: 24px 12px 8px !important;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item {
+  position: relative;
+  color: var(--ar-text) !important;
+  font-size: 14px;
+  min-height: 36px;
+  padding-inline: 12px !important;
+  margin-bottom: 2px;
+  border-radius: var(--ar-radius);
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item .v-list-item-title {
+  color: var(--ar-text) !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  opacity: 1;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item .v-icon {
+  color: var(--ar-text) !important;
+  opacity: 1;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item:hover:not(.v-list-item--active) {
+  background: var(--ar-border-subtle) !important;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item--active {
+  background: var(--ar-nav-active-bg) !important;
+  color: var(--ar-blue) !important;
+  font-weight: 500;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item--active::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 0;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+  background: var(--ar-nav-active-bar);
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item--active .v-list-item-title,
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item--active .v-icon {
+  color: var(--ar-blue) !important;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar .v-list-item--active > .v-list-item__overlay {
+  opacity: 0 !important;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar__footer {
+  border-top: 1px solid var(--ar-border);
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar__user-name {
+  color: var(--ar-text-strong);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar__user-meta {
+  color: var(--ar-text-muted);
+  font-size: 12px;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar__logout {
+  color: var(--ar-text);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border-radius: var(--ar-radius);
+  background: transparent;
+  border: none;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-sidebar__logout:hover {
+  background: var(--ar-border-subtle);
+}
+
+/* ── Top bar ── */
+.v-application.adminrevamp-theme .adminrevamp-topbar.v-app-bar {
+  height: var(--ar-topbar-height) !important;
+  background: var(--ar-surface) !important;
+  border-bottom: 1px solid var(--ar-border) !important;
+  box-shadow: none !important;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-topbar .v-toolbar__content {
+  height: var(--ar-topbar-height) !important;
+  padding: 0 24px !important;
+}
+
+/* ── Settings inner nav ── */
+.v-application.adminrevamp-theme .adminrevamp-settings-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  padding: 12px 8px;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-settings-sidebar .v-list-item {
+  color: var(--ar-text);
+  font-size: 13px;
+  min-height: 34px;
+  padding-inline: 12px !important;
+  border-radius: var(--ar-radius);
+}
+
+.v-application.adminrevamp-theme .adminrevamp-settings-sidebar .v-list-item--active {
+  background: var(--ar-border-subtle) !important;
+  color: #1f2937 !important;
+  font-weight: 500;
+}
+
+.v-application.adminrevamp-theme .adminrevamp-settings-subitem {
+  padding-left: 20px !important;
+  color: var(--ar-text-muted) !important;
+}
+
+/* ── Info banner ── */
+.v-application.adminrevamp-theme .ar-info-banner.v-alert {
+  background: var(--ar-blue-banner-bg) !important;
+  border-left: 3px solid var(--ar-blue-banner-border);
+  border-radius: var(--ar-radius);
+  color: var(--ar-blue-banner-text);
+}
+
+.v-application.adminrevamp-theme .ar-info-banner .v-alert-title,
+.v-application.adminrevamp-theme .ar-info-banner .font-weight-medium {
+  color: var(--ar-blue-banner-title);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.v-application.adminrevamp-theme .settings-page-intro.ar-info-banner {
+  padding: 12px 16px;
+}
+
+/* ── Stat cards ── */
+.v-application.adminrevamp-theme .ar-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .v-application.adminrevamp-theme .ar-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .v-application.adminrevamp-theme .ar-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .v-application.adminrevamp-theme .ar-stat-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.v-application.adminrevamp-theme .ar-stat-card {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  padding: 16px 20px;
+}
+
+.v-application.adminrevamp-theme .ar-stat-card__label {
+  color: var(--ar-text-muted);
+  font-size: 13px;
+}
+
+.v-application.adminrevamp-theme .ar-stat-card__value {
+  color: var(--ar-blue);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.v-application.adminrevamp-theme .ar-analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .v-application.adminrevamp-theme .ar-analytics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── Org workspace cards ── */
+.v-application.adminrevamp-theme .ar-org-card {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  padding: 16px;
+  height: 100%;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ar-radius);
+  background: var(--ar-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__name {
+  color: var(--ar-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__meta {
+  color: var(--ar-text-muted);
+  font-size: 13px;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__header {
+  min-height: 40px;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__actions {
+  display: flex;
+  align-items: center;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__actions > * + * {
+  margin-inline-start: 12px !important;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__enter {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.v-application.adminrevamp-theme .ar-org-card__remove {
+  flex-shrink: 0;
+}
+
+.v-application.adminrevamp-theme .ar-org-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--ar-radius);
+  background: var(--ar-border-subtle);
+  color: var(--ar-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Form cards ── */
+.v-application.adminrevamp-theme .ar-form-card {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.v-application.adminrevamp-theme .ar-form-card__title {
+  color: var(--ar-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.v-application.adminrevamp-theme .ar-form-card__subtitle {
+  color: var(--ar-text-muted);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.v-application.adminrevamp-theme .ar-upload-zone {
+  border: 1px dashed var(--ar-border-dashed);
+  border-radius: var(--ar-radius-lg);
+  color: var(--ar-text-muted);
+  font-size: 13px;
+  padding: 8px 14px;
+  background: var(--ar-surface);
+  cursor: pointer;
+}
+
+.v-application.adminrevamp-theme .ar-upload-zone:hover {
+  border-color: var(--ar-blue);
+  color: var(--ar-blue);
+}
+
+/* ── Global Vuetify ── */
+.v-application.adminrevamp-theme .v-btn {
+  border-radius: var(--ar-radius) !important;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.v-application.adminrevamp-theme .v-btn.bg-primary {
+  background: var(--ar-green) !important;
+  color: #fff !important;
+}
+
+.v-application.adminrevamp-theme .v-btn.bg-primary:hover {
+  background: var(--ar-green-hover) !important;
+}
+
+.v-application.adminrevamp-theme .v-btn.bg-brand {
+  background: var(--ar-blue) !important;
+  color: #fff !important;
+}
+
+.v-application.adminrevamp-theme .ar-btn-outlined {
+  background: var(--ar-surface) !important;
+  color: var(--ar-text) !important;
+  border: 1px solid var(--ar-border) !important;
+  font-size: 13px;
+}
+
+.v-application.adminrevamp-theme .ar-btn-outlined:hover {
+  background: var(--ar-border-subtle) !important;
+}
+
+.v-application.adminrevamp-theme .ar-btn-secondary {
+  background: var(--ar-surface) !important;
+  color: var(--ar-text) !important;
+  border: 1px solid var(--ar-border) !important;
+}
+
+.v-application.adminrevamp-theme .ar-btn-ghost {
+  color: var(--ar-text-muted) !important;
+}
+
+.v-application.adminrevamp-theme .ar-btn-ghost:hover {
+  background: var(--ar-border-subtle) !important;
+}
+
+.v-application.adminrevamp-theme .v-btn-toggle {
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius);
+  overflow: hidden;
+}
+
+.v-application.adminrevamp-theme .v-btn-toggle .v-btn {
+  border-radius: 0 !important;
+  color: var(--ar-text);
+  background: var(--ar-surface);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.v-application.adminrevamp-theme .v-btn-toggle .v-btn.v-btn--active {
+  background: var(--ar-blue) !important;
+  color: #fff !important;
+}
+
+.v-application.adminrevamp-theme .ar-scope-toggle .v-btn {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.v-application.adminrevamp-theme .ar-btn-uppercase {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.v-application.adminrevamp-theme .v-field {
+  border-radius: var(--ar-radius) !important;
+  font-size: 14px;
+}
+
+.v-application.adminrevamp-theme .v-field__outline {
+  color: var(--ar-border) !important;
+}
+
+.v-application.adminrevamp-theme .v-field--focused .v-field__outline {
+  color: var(--ar-blue) !important;
+}
+
+.v-application.adminrevamp-theme .v-card {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg) !important;
+  box-shadow: none !important;
+}
+
+.v-application.adminrevamp-theme .v-tabs {
+  border-bottom: 1px solid var(--ar-border);
+}
+
+.v-application.adminrevamp-theme .v-tab {
+  color: var(--ar-text-muted);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.v-application.adminrevamp-theme .v-tab.v-tab--selected {
+  color: var(--ar-text-strong);
+  font-weight: 500;
+}
+
+.v-application.adminrevamp-theme .v-tabs .v-tab__slider {
+  background: var(--ar-blue);
+  height: 2px;
+}
+
+.v-application.adminrevamp-theme .v-data-table,
+.v-application.adminrevamp-theme .searchable-data-table .v-data-table {
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  overflow: hidden;
+  background: var(--ar-surface);
+}
+
+.v-application.adminrevamp-theme .v-data-table thead th {
+  background: var(--ar-canvas) !important;
+  color: var(--ar-text) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ar-border) !important;
+}
+
+.v-application.adminrevamp-theme .v-data-table tbody td {
+  color: var(--ar-text);
+  font-size: 14px;
+  border-bottom: 1px solid var(--ar-border-subtle) !important;
+}
+
+.v-application.adminrevamp-theme .v-data-table tbody tr:hover td {
+  background: var(--ar-canvas) !important;
+}
+
+.v-application.adminrevamp-theme .v-switch .v-selection-control--dirty .v-switch__track {
+  background: var(--ar-green) !important;
+  opacity: 1;
+}
+
+.v-application.adminrevamp-theme .v-switch .v-switch__track {
+  background: #d1d5db !important;
+  opacity: 1;
+}
+
+.v-application.adminrevamp-theme .v-expansion-panel {
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg) !important;
+  background: var(--ar-surface);
+}
+
+.v-application.adminrevamp-theme .v-expansion-panel-title {
+  color: var(--ar-text);
+  font-size: 14px;
+  padding: 14px 16px;
+  min-height: auto;
+}
+
+.v-application.adminrevamp-theme .ar-avatar.v-avatar {
+  background: #e5e7eb !important;
+  color: var(--ar-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.v-application.adminrevamp-theme .ar-page-panel {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  overflow: hidden;
+}
+
+.v-application.adminrevamp-theme .ar-page-panel__header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ar-border);
+}
+
+.v-application.adminrevamp-theme .ar-page-panel__body {
+  padding: 16px 20px;
+}
+
+.v-application.adminrevamp-theme .ar-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.v-application.adminrevamp-theme .ar-toolbar-row__actions > * + * {
+  margin-inline-start: 12px !important;
+}
+
+.v-application.adminrevamp-theme .searchable-data-table__toolbar > * + * {
+  margin-inline-start: 12px !important;
+}
+
+.v-application.adminrevamp-theme .ar-filter-label {
+  color: var(--ar-text-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}

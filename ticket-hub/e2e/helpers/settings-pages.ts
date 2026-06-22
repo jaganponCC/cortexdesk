@@ -1,0 +1,18 @@
+export const SETTINGS_PAGES: { path: string; marker: RegExp; label: string }[] = [
+  { path: "settings/profile", label: "Profile", marker: /profile/i },
+  { path: "settings/general", label: "General", marker: /general|brand/i },
+  { path: "settings/statuses", label: "Ticket statuses", marker: /ticket status|status/i },
+  { path: "settings/priorities", label: "Ticket priorities", marker: /ticket priorit/i },
+  { path: "settings/ticket-types", label: "Types of issue", marker: /types of issue/i },
+  { path: "settings/ticket-form-fields", label: "Custom ticket form", marker: /custom ticket form/i },
+  { path: "settings/agents", label: "Agents", marker: /admin|agent/i },
+  { path: "settings/saved-replies", label: "Broadcast", marker: /broadcast|saved/i },
+  { path: "settings/sla", label: "SLA policies", marker: /sla polic/i },
+  { path: "settings/sla-escalation", label: "SLA escalation", marker: /sla escalation/i },
+  { path: "settings/holidays", label: "Holidays", marker: /holiday/i },
+  { path: "settings/assignment-rules", label: "Assignment rules", marker: /assignment rule/i },
+  { path: "settings/field-dependencies", label: "Field dependencies", marker: /field dependenc/i },
+  { path: "settings/email-accounts", label: "Email accounts", marker: /email account/i },
+  { path: "settings/email-notifications", label: "Email notifications", marker: /email notification/i },
+  { path: "settings/telephony", label: "Telephony", marker: /telephony|twilio/i },
+];

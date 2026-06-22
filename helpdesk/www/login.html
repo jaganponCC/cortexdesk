@@ -1,0 +1,273 @@
+{% extends "templates/web.html" %}
+
+{% block navbar %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block header %}{% endblock %}
+{% block page_footer %}{% endblock %}
+{% block sidebar %}{% endblock %}
+
+{% macro email_login_body() -%}
+{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+<div class="email-field sneat-field">
+	<label class="form-label" for="login_email">{{ login_label or _("Email") }}</label>
+	<input type="text" id="login_email" class="form-control sneat-input"
+		placeholder="{{ _('you@company.com') }}"
+		required autofocus autocomplete="username">
+</div>
+
+<div class="password-field sneat-field">
+	<label class="form-label" for="login_password">{{ _("Password") }}</label>
+	<div class="sneat-password-wrap">
+		<input type="password" id="login_password" class="form-control sneat-input"
+			placeholder="············"
+			autocomplete="current-password" required>
+		<span toggle="#login_password" class="toggle-password" aria-hidden="true">
+			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+		</span>
+	</div>
+</div>
+
+{% if not disable_user_pass_login %}
+<div class="sneat-form-extras">
+	<label class="sneat-remember">
+		<input type="checkbox" name="remember" id="sneat_remember" />
+		<span>{{ _("Remember me") }}</span>
+	</label>
+	<p class="forgot-password-message">
+		<a href="#forgot">{{ _("Forgot Password?") }}</a>
+	</p>
+</div>
+{% endif %}
+{% endif %}
+{%- endmacro %}
+
+{% block head_include %}
+<link type="text/css" rel="stylesheet" href="/assets/helpdesk/css/cortexcraft-login.css?v={{ deploy_asset_version }}">
+<style>
+	body.sneat-login-page .for-login .page-card,
+	body.sneat-login-page .for-forgot .page-card,
+	body.sneat-login-page .for-signup .page-card,
+	body.sneat-login-page .for-login-with-email-link .page-card {
+		padding: 0 !important;
+		margin: 0 !important;
+		border: none !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		max-width: none !important;
+	}
+	{% if workspace_login_accent %}
+	:root {
+		--sneat-primary: {{ workspace_login_accent }};
+		--sneat-primary-dark: {{ workspace_login_accent }};
+	}
+	{% endif %}
+</style>
+{% endblock %}
+
+{% block page_container %}
+<main class="sneat-login-main">
+	<div class="page_content">
+		{%- block page_content -%}
+<noscript>
+	<div class="text-center my-5">
+		<h4>{{ _("Javascript is disabled on your browser") }}</h4>
+		<p class="text-muted">{{ _("You need to enable JavaScript for your app to work.") }}</p>
+	</div>
+</noscript>
+
+<div class="sneat-auth">
+	<aside class="sneat-auth__illustration" aria-hidden="true">
+		<div class="sneat-auth__illustration-bg"></div>
+		<div class="sneat-auth__illustration-scrim"></div>
+		<div class="sneat-auth__wordmark-wrap">
+			<div class="sneat-auth__wordmark" aria-label="CortexDesk">
+				<span class="sneat-auth__wordmark-ticket">Ticket</span><span class="sneat-auth__wordmark-hub">Hub</span>
+			</div>
+		</div>
+	</aside>
+
+	<div class="sneat-auth__form-side">
+		<div class="sneat-auth__panel">
+			<section class="for-login">
+				<div class="sneat-auth__brand">
+					{% if logo and workspace_branding and workspace_branding.scoped and not workspace_branding.not_found %}
+					<img src="{{ logo }}" alt="{{ app_name }}" class="sneat-auth__org-logo" style="max-height: 48px; max-width: 200px; object-fit: contain;" />
+					{% else %}
+					<div class="sneat-auth__wordmark sneat-auth__wordmark--compact" aria-label="CortexDesk">
+						<span class="sneat-auth__wordmark-ticket">Ticket</span><span class="sneat-auth__wordmark-hub">Hub</span>
+					</div>
+					{% endif %}
+				</div>
+
+				<div class="sneat-auth__welcome">
+					<h1>{{ _("Welcome to {0}!").format(app_name or "CortexDesk") }}</h1>
+					<p>{{ brand_tagline or _("Please sign-in to your account and start the adventure") }}</p>
+				</div>
+
+				{% if workspace_not_found %}
+				<p class="text-muted text-center">{{ _("Check the workspace URL with your administrator.") }}</p>
+				{% else %}
+				{%- if social_login or login_with_email_link -%}
+				<form class="form-signin form-login sneat-form login-content" role="form">
+					{{ email_login_body() }}
+					<div class="sneat-form-actions">
+						{% if not disable_user_pass_login %}
+						<button class="btn btn-sm btn-primary btn-block btn-login" type="submit">
+							{{ _("Login") }}
+						</button>
+						{% endif %}
+					</div>
+				</form>
+				{% if not disable_signup and not disable_user_pass_login %}
+				<p class="text-center sign-up-message sneat-signup">
+					<span>{{ _("New on our platform?") }}</span>
+					<a href="#signup">{{ _("Create an account") }}</a>
+				</p>
+				{% endif %}
+				{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+				<div class="sneat-divider"><span>{{ _("or") }}</span></div>
+				{% endif %}
+				<div class="social-logins sneat-social">
+					<div class="social-login-buttons">
+						{% for provider in provider_logins %}
+						<div class="login-button-wrapper">
+							<a href="{{ provider.auth_url }}"
+								class="btn btn-block btn-default btn-sm btn-login-option btn-{{ provider.name }}">
+								{% if provider.icon %}{{ provider.icon }}{% endif %}
+								{{ _("Login with {0}").format(provider.provider_name) }}
+							</a>
+						</div>
+						{% endfor %}
+					</div>
+					{% if login_with_frappe_cloud_url %}
+					<div class="login-button-wrapper">
+						<a href="{{ login_with_frappe_cloud_url }}"
+							class="btn btn-block btn-default btn-sm btn-login-option btn-login-option-cloud">
+							{{ _("Login with Frappe Cloud") }}
+						</a>
+					</div>
+					{% endif %}
+					{% if login_with_email_link %}
+					<div class="login-button-wrapper">
+						<a href="#login-with-email-link"
+							class="btn btn-block btn-default btn-sm btn-login-option btn-login-with-email-link">
+							{{ _("Login with Email Link") }}
+						</a>
+					</div>
+					{% endif %}
+				</div>
+				{%- else -%}
+				<form class="form-signin form-login sneat-form login-content" role="form">
+					{{ email_login_body() }}
+					<div class="sneat-form-actions">
+						{% if not disable_user_pass_login %}
+						<button class="btn btn-sm btn-primary btn-block btn-login" type="submit">
+							{{ _("Login") }}
+						</button>
+						{% endif %}
+						{% if ldap_settings and ldap_settings.enabled %}
+						<button class="btn btn-sm btn-default btn-block btn-login btn-ldap-login" type="button">
+							{{ _("Login with LDAP") }}
+						</button>
+						{% endif %}
+					</div>
+					{% if not disable_signup and not disable_user_pass_login %}
+					<p class="text-center sign-up-message sneat-signup">
+						<span>{{ _("New on our platform?") }}</span>
+						<a href="#signup">{{ _("Create an account") }}</a>
+					</p>
+					{% endif %}
+				</form>
+				{%- endif -%}
+				{% endif %}
+			</section>
+
+			{%- if social_login -%}
+			<section class="for-email-login">
+				<div class="sneat-auth__welcome">
+					<h1>{{ _("Sign in") }}</h1>
+				</div>
+				<form class="form-signin form-login sneat-form" role="form">
+					{{ email_login_body() }}
+					<div class="sneat-form-actions">
+						<button class="btn btn-sm btn-primary btn-block btn-login" type="submit">{{ _("Login") }}</button>
+					</div>
+				</form>
+			</section>
+			{%- endif -%}
+
+			<section class="for-forgot">
+				<div class="sneat-auth__welcome sneat-auth__welcome--sub">
+					<h1>{{ _("Forgot Password?") }} 🔒</h1>
+					<p>{{ _("Enter your email and we'll send you instructions to reset your password") }}</p>
+				</div>
+				<form class="form-signin form-forgot sneat-form" role="form">
+					<div class="email-field sneat-field">
+						<label class="form-label" for="forgot_email">{{ _("Email") }}</label>
+						<input type="email" id="forgot_email" class="form-control sneat-input"
+							placeholder="{{ _('you@company.com') }}" required autofocus autocomplete="username">
+					</div>
+					<div class="sneat-form-actions">
+						<button class="btn btn-sm btn-primary btn-block btn-login" type="submit">
+							{{ _("Send Reset Link") }}
+						</button>
+						<p class="text-center sign-up-message sneat-signup">
+							<a href="#login">{{ _("Back to login") }}</a>
+						</p>
+					</div>
+				</form>
+			</section>
+
+			<section class="for-login-with-email-link">
+				<div class="sneat-auth__welcome sneat-auth__welcome--sub">
+					<h1>{{ _("Login with Email Link") }}</h1>
+					<p>{{ _("We'll send a secure sign-in link to your inbox") }}</p>
+				</div>
+				<form class="form-signin form-login-with-email-link sneat-form" role="form">
+					<div class="email-field sneat-field">
+						<label class="form-label" for="login_with_email_link_email">{{ _("Email") }}</label>
+						<input type="email" id="login_with_email_link_email" class="form-control sneat-input"
+							placeholder="{{ _('you@company.com') }}" required autofocus autocomplete="username">
+					</div>
+					<div class="sneat-form-actions">
+						<button class="btn btn-sm btn-primary btn-block btn-login" type="submit">
+							{{ _("Send login link") }}
+						</button>
+						<p class="text-center sign-up-message sneat-signup">
+							<a href="#login">{{ _("Back to login") }}</a>
+						</p>
+					</div>
+				</form>
+			</section>
+
+			<section class="for-signup">
+				<div class="sneat-auth__welcome sneat-auth__welcome--sub">
+					<h1>{{ _("Adventure starts here") }} 🚀</h1>
+					<p>{{ _("Make your support workflow easy and fun!") }}</p>
+				</div>
+				<div class="sneat-form">
+					{%- if not disable_signup -%}
+					{{ signup_form_template }}
+					{%- else -%}
+					<div class="text-muted text-center">
+						{{ _("Signup Disabled") }}<br>
+						<a href="/">{{ _("Home") }}</a>
+					</div>
+					{%- endif -%}
+					<p class="text-center sign-up-message sneat-signup">
+						<span>{{ _("Already have an account?") }}</span>
+						<a href="#login">{{ _("Sign in instead") }}</a>
+					</p>
+				</div>
+			</section>
+		</div>
+	</div>
+</div>
+		{%- endblock -%}
+	</div>
+</main>
+{% endblock %}
+
+{% block script %}
+<script>{% include "templates/includes/login/login.js" %}</script>
+{% endblock %}

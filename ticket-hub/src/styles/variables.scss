@@ -1,0 +1,21 @@
+/**
+ * CortexCraft / TicketFlow brand tokens
+ */
+@use "vuetify/settings" with (
+  $body-font-family: "Roboto",
+  "Helvetica Neue",
+  Arial,
+  sans-serif,
+  $border-radius-root: 12px,
+  $button-border-radius: 12px
+);
+
+:root {
+  --hub-brand: #046fe2;
+  --hub-brand-rgb: 4, 111, 226;
+  --hub-accent: #36cb00;
+  --hub-accent-rgb: 54, 203, 0;
+  --hub-focus-ring: #046fe2;
+  --hub-surface: #f4f7fb;
+  --hub-on-surface: #0f172a;
+}

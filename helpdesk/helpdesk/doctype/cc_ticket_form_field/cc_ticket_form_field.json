@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "autoname": "format:{cc_organization}-{fieldname}",
+ "creation": "2026-06-10 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cc_organization",
+  "enabled",
+  "label",
+  "fieldname",
+  "fieldtype",
+  "options",
+  "mandatory",
+  "show_on_create",
+  "show_on_detail",
+  "show_in_list",
+  "idx"
+ ],
+ "fields": [
+  {
+   "fieldname": "cc_organization",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Organization",
+   "options": "CC Organization",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fieldname",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fieldname",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fieldtype",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Field Type",
+   "options": "Text\nDropdown\nMultiSelect",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:['Dropdown','MultiSelect'].includes(doc.fieldtype)",
+   "fieldname": "options",
+   "fieldtype": "Small Text",
+   "label": "Options",
+   "description": "One option per line"
+  },
+  {
+   "default": "0",
+   "fieldname": "mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_create",
+   "fieldtype": "Check",
+   "label": "Show on create"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_detail",
+   "fieldtype": "Check",
+   "label": "Show on detail"
+  },
+  {
+   "default": "0",
+   "fieldname": "show_in_list",
+   "fieldtype": "Check",
+   "label": "Show in list"
+  },
+  {
+   "default": "0",
+   "fieldname": "idx",
+   "fieldtype": "Int",
+   "label": "Order"
+  }
+ ],
+ "links": [],
+ "modified": "2026-06-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Helpdesk",
+ "name": "CC Ticket Form Field",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agent Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Agent"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HD Platform Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,34 @@
+<p>{{ _("An open ticket is approaching its first-response SLA deadline and has not yet been addressed.") }}</p>
+
+<table cellpadding="6" cellspacing="0" style="border-collapse: collapse;">
+  <tr>
+    <td><strong>{{ _("Ticket") }}</strong></td>
+    <td>#{{ ticket.name }}</td>
+  </tr>
+  <tr>
+    <td><strong>{{ _("Subject") }}</strong></td>
+    <td>{{ subject_line }}</td>
+  </tr>
+  <tr>
+    <td><strong>{{ _("Priority") }}</strong></td>
+    <td>{{ priority or "-" }}</td>
+  </tr>
+  {% if organization %}
+  <tr>
+    <td><strong>{{ _("Organization") }}</strong></td>
+    <td>{{ organization }}</td>
+  </tr>
+  {% endif %}
+  <tr>
+    <td><strong>{{ _("SLA deadline") }}</strong></td>
+    <td>{{ deadline_formatted }}</td>
+  </tr>
+  <tr>
+    <td><strong>{{ _("Lead time") }}</strong></td>
+    <td>{{ lead_time_minutes }} {{ _("minutes before deadline") }}</td>
+  </tr>
+</table>
+
+<p>
+  <a href="{{ ticket_url }}">{{ _("View ticket") }}</a>
+</p>

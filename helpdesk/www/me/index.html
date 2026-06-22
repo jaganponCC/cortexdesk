@@ -1,0 +1,10 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="container py-5 text-center">
+  <h3 class="mb-3">{{ _("My Account") }}</h3>
+  <p class="text-muted mb-4">
+    {{ _("Use the Helpdesk portal to view tickets and the knowledge base.") }}
+  </p>
+  <a class="btn btn-primary btn-lg" href="{{ helpdesk_url }}">{{ _("Open Helpdesk") }}</a>
+</div>
+{% endblock %}

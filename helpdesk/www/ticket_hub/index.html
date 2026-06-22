@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ boot.lang or 'en' }}" dir="{{ boot.dir or 'ltr' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/assets/helpdesk/desk/favicon.png" />
+  <title>CortexDesk</title>
+  {% if hub_manifest.css %}
+  <link rel="stylesheet" href="/assets/helpdesk/ticket_hub/{{ hub_manifest.css }}" />
+  {% endif %}
+</head>
+<body>
+  <div id="ticket-app-root"></div>
+  <script>window.boot = {{ boot | tojson }};</script>
+  <script type="module" src="/assets/helpdesk/ticket_hub/{{ hub_manifest.js }}"></script>
+</body>
+</html>

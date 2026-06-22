@@ -1,0 +1,27 @@
+/**
+ * WCAG 2.1 AA — keyboard focus overrides where Vuetify defaults are subtle
+ */
+.v-btn:focus-visible,
+.v-chip:focus-visible,
+.v-list-item:focus-visible,
+.v-navigation-drawer .v-list-item:focus-visible,
+.v-data-table tbody tr:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--hub-focus-ring) !important;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .v-btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:organization_name",
+ "creation": "2026-06-04 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "organization_name",
+  "slug",
+  "registration_section",
+  "company_address",
+  "billing_address",
+  "organization_registration_number",
+  "nzbn",
+  "gst_number",
+  "invoicing_section",
+  "invoicing_contact_name",
+  "invoicing_contact_email",
+  "invoicing_contact_phone",
+  "logo",
+  "login_accent_color",
+  "active",
+  "archived",
+  "email_domains",
+  "members_section",
+  "members"
+ ],
+ "fields": [
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Organization Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Slug",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "registration_section",
+   "fieldtype": "Section Break",
+   "label": "Registration"
+  },
+  {
+   "fieldname": "company_address",
+   "fieldtype": "Small Text",
+   "label": "Company Address"
+  },
+  {
+   "fieldname": "billing_address",
+   "fieldtype": "Small Text",
+   "label": "Billing Address"
+  },
+  {
+   "fieldname": "organization_registration_number",
+   "fieldtype": "Data",
+   "label": "Organization Registration Number"
+  },
+  {
+   "fieldname": "nzbn",
+   "fieldtype": "Data",
+   "label": "NZBN"
+  },
+  {
+   "fieldname": "gst_number",
+   "fieldtype": "Data",
+   "label": "GST Number"
+  },
+  {
+   "fieldname": "invoicing_section",
+   "fieldtype": "Section Break",
+   "label": "Invoicing Contact"
+  },
+  {
+   "fieldname": "invoicing_contact_name",
+   "fieldtype": "Data",
+   "label": "Invoicing Contact Name"
+  },
+  {
+   "fieldname": "invoicing_contact_email",
+   "fieldtype": "Data",
+   "label": "Invoicing Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "invoicing_contact_phone",
+   "fieldtype": "Data",
+   "label": "Invoicing Contact Phone"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "login_accent_color",
+   "fieldtype": "Color",
+   "label": "Login accent color",
+   "description": "Primary accent on workspace-branded login page"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "default": "0",
+   "fieldname": "archived",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Archived",
+   "read_only": 1
+  },
+  {
+   "description": "Comma-separated allowed email domains (e.g. firecontrol.com).",
+   "fieldname": "email_domains",
+   "fieldtype": "Small Text",
+   "label": "Allowed Email Domains"
+  },
+  {
+   "fieldname": "members_section",
+   "fieldtype": "Section Break",
+   "label": "Members"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Users",
+   "options": "CC Organization Member"
+  }
+ ],
+ "links": [],
+ "modified": "2026-06-04 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Helpdesk",
+ "name": "CC Organization",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HD Platform Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agent",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Customer",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

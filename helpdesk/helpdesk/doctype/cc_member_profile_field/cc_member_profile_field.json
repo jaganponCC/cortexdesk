@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "autoname": "format:{cc_organization}-{fieldname}",
+ "creation": "2026-06-17 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cc_organization",
+  "enabled",
+  "label",
+  "fieldname",
+  "fieldtype",
+  "options",
+  "show_on_create",
+  "show_in_list",
+  "show_on_profile",
+  "idx"
+ ],
+ "fields": [
+  {
+   "fieldname": "cc_organization",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Organization",
+   "options": "CC Organization",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fieldname",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fieldname",
+   "reqd": 1
+  },
+  {
+   "default": "Data",
+   "fieldname": "fieldtype",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Field Type",
+   "options": "Data\nSelect\nText",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.fieldtype=='Select'",
+   "fieldname": "options",
+   "fieldtype": "Small Text",
+   "label": "Options",
+   "description": "One option per line"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_create",
+   "fieldtype": "Check",
+   "label": "Show when creating member"
+  },
+  {
+   "default": "0",
+   "fieldname": "show_in_list",
+   "fieldtype": "Check",
+   "label": "Show in members list"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_profile",
+   "fieldtype": "Check",
+   "label": "Show on member profile"
+  },
+  {
+   "default": "0",
+   "fieldname": "idx",
+   "fieldtype": "Int",
+   "label": "Order"
+  }
+ ],
+ "links": [],
+ "modified": "2026-06-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Helpdesk",
+ "name": "CC Member Profile Field",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

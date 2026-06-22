@@ -1,0 +1,194 @@
+version: "3.8"
+
+# Base for all app containers (no configurator dependency)
+x-app: &app
+  image: ${IMAGE:-cortexcraft/tickets:latest}
+  restart: unless-stopped
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+    - logs-home:/home/frappe/logs
+
+# Base for app containers that must wait for configurator
+x-app-depends: &app-depends
+  image: ${IMAGE:-cortexcraft/tickets:latest}
+  restart: unless-stopped
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+    - logs-home:/home/frappe/logs
+  environment:
+    MAILJET_API_KEY: ${MAILJET_API_KEY:-}
+    MAILJET_SECRET_KEY: ${MAILJET_SECRET_KEY:-}
+    MAILJET_FROM_EMAIL: ${MAILJET_FROM_EMAIL:-}
+    MAILJET_FROM_NAME: ${MAILJET_FROM_NAME:-TicketHub}
+    MAILJET_REPLY_TO: ${MAILJET_REPLY_TO:-}
+    WORKSPACE_HOST_SUFFIX: ${WORKSPACE_HOST_SUFFIX:-helpdesk.cortexcraft.com}
+  depends_on:
+    configurator:
+      condition: service_completed_successfully
+    asset-sync:
+      condition: service_completed_successfully
+
+services:
+
+  # ── One-shot: write bench global config ───────────────────────────────────
+  configurator:
+    <<: *app
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        bench set-config -g db_host mariadb
+        bench set-config -g redis_cache  redis://redis-cache:6379
+        bench set-config -g redis_queue  redis://redis-queue:6379
+        bench set-config -g redis_socketio redis://redis-socketio:6379
+        bench set-config -g socketio_port 9000
+        echo "Bench global config written."
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+      redis-queue:
+        condition: service_healthy
+      redis-socketio:
+        condition: service_healthy
+
+  # ── One-shot: copy app public assets into the sites volume ────────────────
+  # Frappe creates symlinks that only resolve inside the backend container.
+  # Nginx (frontend) can't follow them, so we hard-copy instead.
+  asset-sync:
+    <<: *app
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        BENCH=/home/frappe/frappe-bench
+        for app in frappe helpdesk telephony; do
+          SRC="$$BENCH/apps/$$app/$$app/public"
+          DST="$$BENCH/sites/assets/$$app"
+          [ -d "$$SRC" ] || continue
+          [ -L "$$DST" ] && rm "$$DST"
+          [ -d "$$DST" ] && rm -rf "$$DST"
+          cp -aL "$$SRC" "$$DST"
+          echo "Synced $$app assets (dereferenced symlinks)"
+        done
+
+  # ── Web (Gunicorn) ─────────────────────────────────────────────────────────
+  backend:
+    <<: *app-depends
+    command: >
+      /home/frappe/frappe-bench/env/bin/gunicorn
+      --chdir /home/frappe/frappe-bench/sites
+      --bind 0.0.0.0:8000
+      --timeout 120
+      --workers 2
+      --worker-class gthread
+      --threads 4
+      frappe.app:application
+
+  # ── WebSocket / real-time ─────────────────────────────────────────────────
+  websocket:
+    <<: *app-depends
+    command: node /home/frappe/frappe-bench/apps/frappe/socketio.js
+    ports:
+      - "${SOCKETIO_PORT:-9000}:9000"
+
+  # ── Background workers ─────────────────────────────────────────────────────
+  worker-default:
+    <<: *app-depends
+    command: bench worker --queue default
+
+  worker-short:
+    <<: *app-depends
+    command: bench worker --queue short,default
+
+  worker-long:
+    <<: *app-depends
+    command: bench worker --queue long,default
+
+  # ── Scheduler ─────────────────────────────────────────────────────────────
+  scheduler:
+    <<: *app-depends
+    command: bench schedule
+
+  # ── Nginx frontend ────────────────────────────────────────────────────────
+  frontend:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8881}:80"
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites:ro
+      - ./nginx/frappe.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - websocket
+
+  # ── Database ───────────────────────────────────────────────────────────────
+  mariadb:
+    image: mariadb:10.8
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in .env}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost",
+             "--password=${MARIADB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ── Redis ──────────────────────────────────────────────────────────────────
+  redis-cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-cache-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis-queue:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-queue-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis-socketio:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-socketio-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mariadb-data:
+  redis-cache-data:
+  redis-queue-data:
+  redis-socketio-data:
+  sites:
+  logs:
+  logs-home:

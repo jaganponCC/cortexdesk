@@ -1,0 +1,78 @@
+/**
+ * Legacy TicketFlow shell accents — disabled when Adminrevamp theme is active.
+ */
+.v-application:not(.adminrevamp-theme) {
+  .ticketflow-appbar.v-app-bar {
+    .v-toolbar__content {
+      width: 100%;
+      padding-inline: 0;
+    }
+  }
+
+  .ticketflow-sidebar.v-navigation-drawer {
+    .sidebar-brand {
+      display: flex;
+      align-items: baseline;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .sidebar-brand-ticket {
+      color: rgb(var(--v-theme-on-surface));
+    }
+
+    .sidebar-brand-hub {
+      color: rgb(var(--v-theme-brand));
+    }
+
+    .v-list-item--active {
+      background: rgb(var(--v-theme-brand)) !important;
+    }
+
+    .v-list-item--active > .v-list-item__overlay {
+      opacity: 0 !important;
+    }
+
+    .v-list-item--active .v-list-item-title,
+    .v-list-item--active .v-list-item__prepend > .v-icon {
+      color: rgb(var(--v-theme-on-brand)) !important;
+    }
+  }
+
+  .ticket-data-table {
+    thead th {
+      background: rgb(var(--v-theme-brand)) !important;
+      color: rgb(var(--v-theme-on-brand)) !important;
+      font-weight: 600;
+      border-bottom: none !important;
+    }
+
+    thead th .v-data-table-header__content {
+      color: inherit;
+    }
+  }
+
+  .ticket-kanban__column-header {
+    background: rgb(var(--v-theme-brand)) !important;
+    color: rgb(var(--v-theme-on-brand)) !important;
+
+    .text-medium-emphasis {
+      color: rgba(255, 255, 255, 0.82) !important;
+    }
+  }
+
+  .hub-page-title {
+    color: rgb(var(--v-theme-brand));
+  }
+}
+
+.v-application:not(.adminrevamp-theme) .v-btn-toggle--selected .v-btn.v-btn--selected {
+  font-weight: 600;
+}
+
+.v-application:not(.adminrevamp-theme) .v-btn-toggle {
+  border-radius: 12px;
+  overflow: hidden;
+}
